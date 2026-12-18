@@ -1,8 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { EnTete } from './composants/en-tete/en-tete';
+import { ListeCours } from './composants/liste-cours/liste-cours';
+import { PiedPage } from './composants/pied-page/pied-page';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, EnTete, ListeCours, PiedPage],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
