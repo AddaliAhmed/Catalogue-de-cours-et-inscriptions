@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 
 @Component({
   imports: [],
@@ -8,11 +8,25 @@ import { Component } from '@angular/core';
 })
 export class ListeCours {
 
-  cours = [{titre:'Angular avancé', categorie:'Front-end', duree:'12h', places:8},
+  @Output() coursSelectionne = new EventEmitter<Cours>();
+  coursActif : Cours | null = null;
+
+  cours: Cours[] = [{titre:'Angular avancé', categorie:'Front-end', duree:'12h', places:8},
     {titre:'TypeScript pour développeurs', categorie:'Language', duree:'8h', places:15},
     {titre:'API REST avec Node.js', categorie:'Back-end', duree:'16h', places:6},
     {titre:'Git et travail collaboratif', categorie:'Outils', duree:'4h', places:20},
   ];
 
+  selectionner(c: Cours){
+    this.coursActif = c;
+    this.coursSelectionne.emit(c);
+  }
 
+}//page2 tp2
+
+export interface Cours {
+  titre: string;
+  categorie: string;
+  duree: string;
+  places: number;
 }
