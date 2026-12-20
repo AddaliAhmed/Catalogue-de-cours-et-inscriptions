@@ -5,6 +5,7 @@ import { Introuvable } from './pages/introuvable/introuvable';
 import { PageDetail } from './pages/page-detail/page-detail';
 import { ListeCours } from './composants/liste-cours/liste-cours';
 import { authGuard } from './guards/auth-guard';
+import { Inscription } from './pages/inscription/inscription';
 
 
 
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'cours', component: ListeCours, title: 'Catalogue'},
   { path: 'cours/:id', component: PageDetail, title: 'Details du cours'},
   { path: 'connexion', component: Connexion, title: 'Connexion'},
-  { path: 'inscriptions', loadComponent: () => import('./pages/mes-inscriptions/mes-inscriptions').then(m => m.MesInscriptions), canActivate: [authGuard], title: 'Mes inscriptions'},
+  { path: 'mes-inscriptions', loadComponent: () => import('./pages/mes-inscriptions/mes-inscriptions').then(m => m.MesInscriptions), canActivate: [authGuard], title: 'Mes inscriptions'},
+  { path: 'cours/:id/inscription', component: Inscription, canActivate: [authGuard], title: 'Inscription'},
   { path: '**', component: Introuvable, title: 'Page introuvable'},
 ];

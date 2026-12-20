@@ -1,6 +1,8 @@
 @if (cours){
   <app-detail-cours [cours]="cours"></app-detail-cours>
+  <a [routerLink]="['/cours/', cours.id, 'inscription']">S'inscrire a ce cours</a>
 }@else{
   <p>Ce cours est introuvable...</p>
 }
+<br>
 <a routerLink="/cours">Retour au catalogue</a>
