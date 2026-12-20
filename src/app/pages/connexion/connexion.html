@@ -1,0 +1,4 @@
+<h1>Connexion</h1>
+<input type="text" [(ngModel)]="nom" placeholder="Votre nom">
+<br>
+<button (click)="seConnecter()" [disabled]="!nom">Se connecter</button>

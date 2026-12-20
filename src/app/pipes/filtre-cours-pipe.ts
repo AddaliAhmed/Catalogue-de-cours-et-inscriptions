@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Cours } from '../composants/liste-cours/liste-cours';
+import { Cours, cours } from '../donnees/cours';
 
 @Pipe({name: 'filtreCours',})
 
