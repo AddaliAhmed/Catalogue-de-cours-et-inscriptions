@@ -2,9 +2,12 @@
   <h1>Inscription : {{ cours.titre }}</h1>
   @if (confirmation) {
     <p class="succes">{{ confirmation }}</p>
-  }
-
-  <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+    <a routerLink="/mes-inscriptions">Voir mes inscriptions</a>
+  }@else if (inscriptions.estInscri(cours.id)){
+    <p class="succes">Vous etes deja inscrit a ce cours.</p>
+    <a routerLink="/mes-inscriptions">Voir mes inscirptions</a>
+  }@else{
+    <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
     <div class="champ">
       <label for="nom">Nom complet: </label>
       <input id="nom" formControlName="nom">
@@ -64,6 +67,7 @@
 
     <button type="submit">Valider mon inscription</button>
   </form>
+  }
 }@else{
   <p>Ce cours n'existe pas.</p>
 }

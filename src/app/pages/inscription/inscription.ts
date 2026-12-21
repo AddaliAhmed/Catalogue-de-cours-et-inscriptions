@@ -1,9 +1,12 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, Injectable, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Cours, cours } from '../../donnees/cours';
+import { Cours } from '../../donnees/cours';
+import { Catalogue } from '../../services/catalogue';
 import { Session } from '../../services/session';
 import { nomComplet } from '../../validators/nom-complet';
+import { InscriptionCours } from '../../donnees/inscription-cours';
+import { Inscriptions } from '../../services/inscriptions';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -13,6 +16,10 @@ import { nomComplet } from '../../validators/nom-complet';
 })
 export class Inscription {
   private session = inject(Session);
+  private catalogue = inject(Catalogue);
+  inscriptions = inject(Inscriptions);
+
+
 
   @Input() id = '';
   confirmation = '';
@@ -27,7 +34,7 @@ export class Inscription {
   })
 
   get cours(): Cours | undefined {
-    return cours.find(c => c.id === Number(this.id));
+    return this.catalogue.trouver(Number(this.id));
   }
 
   ngOnInit() {
@@ -42,14 +49,25 @@ export class Inscription {
   get condition() {return this.form.controls.condition;}
 
   envoyer(){
-    if (this.form.invalid){
+    const cours = this.cours;
+
+    if (this.form.invalid || !cours){
       this.form.markAllAsTouched();
       return;
     }
-    const {nom, email} = this.form.value;
-    this.confirmation = `Merci ${nom} ! Votre insciption à ${this.cours?.titre} est enregistrée`+`Un message de confirmation sera envoyer sur ${email}`;
-    console.log('Inscription: ', this.form.value);
+
+    const v = this.form.getRawValue();
+    this.inscriptions.ajouter({
+      coursId: cours.id,
+      nom: v.nom ?? '',
+      email: v.email ?? '',
+      niveau: v.niveau ?? '',
+      date: new Date(),
+    });
+
+    this.confirmation = `Merci ${v.nom} ! Votre inscription à ${cours.titre} est enregistrée`+`Un message de confirmation sera envoyer sur ${v.email}`;
     this.form.reset;
   }
+
 
 }

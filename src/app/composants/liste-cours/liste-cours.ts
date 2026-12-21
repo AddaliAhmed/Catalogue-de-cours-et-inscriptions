@@ -1,11 +1,11 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, inject } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { FiltreCoursPipe } from '../../pipes/filtre-cours-pipe';
 import { TriCoursPipe } from '../../pipes/tri-cours-pipe';
 import { UpperCasePipe } from '@angular/common';
-import { Cours, cours } from '../../donnees/cours';
-
+import { Cours } from '../../donnees/cours';
+import { Catalogue } from '../../services/catalogue';
 
 @Component({
   imports: [RouterLink, UpperCasePipe, FiltreCoursPipe, TriCoursPipe, FormsModule],
@@ -15,7 +15,9 @@ import { Cours, cours } from '../../donnees/cours';
 })
 export class ListeCours {
 
-  cours: Cours[] = cours;
+  private catalogue = inject(Catalogue);
+  cours: Cours[] = this.catalogue.lister();
+
   recherche = '';
   tri: 'asc' | 'desc' = 'asc';
 

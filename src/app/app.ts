@@ -6,6 +6,7 @@ import { Cours } from './donnees/cours';
 import { PiedPage } from './composants/pied-page/pied-page';
 import { DetailCours } from './composants/detail-cours/detail-cours';
 import { Session } from './services/session';
+import { Inscriptions } from './services/inscriptions';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, EnTete, PiedPage, ],
@@ -18,6 +19,7 @@ export class App {
 
   session = inject(Session);
   private router = inject(Router);
+  inscriptions = inject(Inscriptions);
 
   deconnecter(){
     this.session.deconnecter();

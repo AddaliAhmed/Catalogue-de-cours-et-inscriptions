@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Cours, cours } from '../../donnees/cours';
+import { Cours } from '../../donnees/cours';
 import { DetailCours } from '../../composants/detail-cours/detail-cours';
+import { Catalogue } from '../../services/catalogue';
 
 @Component({
   imports: [DetailCours, RouterLink],
@@ -12,7 +13,9 @@ import { DetailCours } from '../../composants/detail-cours/detail-cours';
 export class PageDetail {
   @Input() id = '';
 
+  private catalogue = inject(Catalogue);
+
   get cours(): Cours | undefined {
-    return cours.find(c => c.id === Number(this.id));
+    return this.catalogue.trouver(Number(this.id));
   }
 }
